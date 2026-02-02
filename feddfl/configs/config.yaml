@@ -1,0 +1,41 @@
+# FairDPFL-SCS 联邦学习配置
+
+# 联邦学习配置
+federated:
+  num_clients: 100                    # 客户端总数
+  num_rounds: 100                     # 训练轮数
+  clients_per_round: 10               # 每轮选择的客户端数 (10%)
+
+# 模型配置
+model:
+  name: "CNN"                         # 可选: CNN, VGG, MLP
+  num_classes: 10                     # 类别数
+  input_channels: 1                   # 输入通道数 (MNIST=1, SVHN=3)
+
+# 训练配置
+training:
+  local_epochs: 50                    # 本地训练轮数
+  batch_size: 32                      # 批次大小
+  learning_rate: 0.01                 # 初始学习率
+  lr_step_size: 1                     # 学习率调度步长
+  lr_gamma: 0.99                      # 学习率衰减率
+  finetune_epochs: 10                 # 微调轮数
+  finetune_lr: 0.001                  # 微调学习率
+
+# 数据配置
+data:
+  dataset: "MNIST"                    # 可选: MNIST, FashionMNIST, SVHN
+  data_dir: "./data"
+  non_iid: true                       # 是否使用非IID分布
+  dirichlet_alpha: 0.5                # Dirichlet分布参数
+
+# 公平性配置
+fairness:
+  alpha: 0.5                          # 多样性权重
+  beta: 0.5                           # 频率权重
+
+# 系统配置
+system:
+  device: "cuda"                      # cuda 或 cpu
+  random_seed: 42
+  log_interval: 10                    # 日志打印间隔
